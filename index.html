@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SATISFARMA - ERP Farmacia, NEXUS INFINITY CORPORATION</title>
+<style>
+:root{--ink:#0F1E2E;--teal:#0B8F7A;--teal2:#D9F0EB;--bg:#EDF2F3;--line:#D5DEE1;--tx:#17252F;--mut:#5E7280;--warn:#9A5B00;--warnbg:#FCEFD6;--bad:#B93A4B;--badbg:#F8DFE3}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font:14px/1.45 Bahnschrift,"Segoe UI",system-ui,sans-serif;color:var(--tx);background:var(--bg);display:grid;grid-template-columns:224px 1fr;grid-template-rows:minmax(0,1fr) auto}
+aside{grid-row:1/3;background:var(--ink);color:#C9D6DF;padding:18px 12px;display:flex;flex-direction:column;gap:3px;overflow:auto}
+.brand{padding:2px 8px 14px;color:#fff;font-weight:700;line-height:1.15;letter-spacing:.02em}
+.brand i{display:block;font-style:normal;font-size:34px;color:#3DD6B8;line-height:1}
+.ph{display:block;margin-top:10px;padding-top:10px;border-top:1px solid #2A4259;color:#3DD6B8;font-size:17px;letter-spacing:.06em}
+.brand small{display:block;font-weight:400;color:#8FA5B4;margin-top:4px;font-size:12px;letter-spacing:0}
+aside h6{font-size:12px;color:#7F96A6;margin:14px 8px 4px;font-weight:600}
+aside button{all:unset;cursor:pointer;padding:8px 10px;border-radius:4px;color:#C9D6DF}
+aside button:hover{background:#1B3147}aside button.on{background:var(--teal);color:#fff}
+aside button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #3DD6B8;outline-offset:1px}
+.rs{margin-top:auto!important;color:#7F96A6!important;font-size:12px}
+main{padding:18px 22px;overflow:auto}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+header h1{font-size:22px;margin-right:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.card h3{font-size:15px;margin-bottom:8px}
+.g{display:grid;gap:14px}.g2{grid-template-columns:1.5fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.k{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:6px;padding:12px 14px}
+.k b{display:block;font-size:26px;line-height:1.1}.k span{color:var(--mut);font-size:13px}
+.k.w{border-left-color:#E8A33D}.k.d{border-left-color:var(--bad)}.k.c{border-left-color:#4A5FC1}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid #E8EEF0;vertical-align:top}small{color:var(--mut)}
+.b{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--teal2);color:#075E50;white-space:nowrap}
+.b.w{background:var(--warnbg);color:var(--warn)}.b.d{background:var(--badbg);color:var(--bad)}.b.c{background:#E4E9F7;color:#34478F}
+button.p,button.s{font:inherit;cursor:pointer;border-radius:4px;padding:6px 12px;border:1px solid var(--teal)}
+button.p{background:var(--teal);color:#fff}button.s{background:#fff;color:var(--teal)}button:disabled{opacity:.4;cursor:not-allowed}
+input,select{font:inherit;padding:6px 8px;border:1px solid #B8C6CC;border-radius:4px;background:#fff;max-width:100%}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.fm{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ln{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #E8EEF0}
+.tot{font-size:22px;font-weight:700;text-align:right;margin:10px 0}
+footer{grid-column:2;background:#fff;border-top:2px solid var(--teal);padding:8px 22px}
+footer .row{margin:0 0 6px}footer input{flex:1;min-width:200px}
+#ao{max-height:110px;overflow:auto;font-size:13px}#ao ul{padding-left:18px}
+.chip{font:inherit;font-size:12px;cursor:pointer;border:1px solid var(--line);background:#F4F8F9;border-radius:99px;padding:2px 10px}
+#toast{position:fixed;right:18px;top:18px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:4px;display:none;z-index:9}
+dialog{border:1px solid var(--line);border-radius:6px;padding:20px;width:min(420px,92vw);margin:auto}
+dialog::backdrop{background:#0F1E2E99}
+code{background:#E8EEF0;padding:0 4px;border-radius:3px;font-size:13px}
+@media(max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}aside{grid-row:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px}aside h6,.brand small,.rs{display:none}.brand{padding:0 8px;white-space:nowrap}.brand i{display:none}aside button{white-space:nowrap}footer{grid-column:1}.g2,.g4,.g3{grid-template-columns:1fr}}
+@media print{body>*:not(dialog){display:none!important}dialog{border:0;width:100%}dialog button{display:none}}
+</style></head><body>
+<aside>
+ <div class="brand"><i>&infin;</i>NEXUS INFINITY CORPORATION<small>ERP Farmacia</small><b class="ph">SATISFARMA</b></div>
+ <h6>Frontend, mostrador</h6>
+ <button data-v="pos">Punto de venta</button>
+ <h6>Backend, administración</h6>
+ <button data-v="dash">Panel gerencial</button>
+ <button data-v="inv">Inventario y lotes</button>
+ <button data-v="ctrl">Libro de controlados</button>
+ <button data-v="buy">Compras</button>
+ <button data-v="tr">Sucursales y traspasos</button>
+ <button data-v="sc">Smart Contract</button>
+ <button data-v="arq">Arquitectura</button>
+</aside>
+<main><header><h1 id="t"></h1><span class="b" id="tag"></span>
+ <label>Sucursal<select id="br" onchange="B=+this.value;cart=[];render()"></select></label></header>
+ <div id="v"></div></main>
+<footer>
+ <div class="row"><b>Agente IA</b><input id="ai" placeholder="Pregunta sobre stock, vencimientos, reposición, ventas o controlados" onkeydown="if(event.key==='Enter')ask()"><button class="p" onclick="ask()">Preguntar</button></div>
+ <div class="row"><button class="chip" onclick="ask('¿Qué vence pronto?')">¿Qué vence pronto?</button><button class="chip" onclick="ask('¿Qué debo reponer?')">¿Qué debo reponer?</button><button class="chip" onclick="ask('Stock de paracetamol')">Stock de paracetamol</button><button class="chip" onclick="ask('Ventas de hoy')">Ventas de hoy</button><button class="chip" onclick="ask('Controlados de hoy')">Controlados de hoy</button></div>
+ <div id="ao"><small>Demostración: el agente responde con los datos de este mockup (inventario, lotes, ventas y controlados).</small></div>
+</footer>
+<div id="toast"></div><dialog id="dg"></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='nic_farmacia_v3';
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)},T=day(0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'Bs '+n.toFixed(2),BR=['Central Cochabamba','Sucursal Entre Ríos'];
+const P=(id,name,ai,lab,price,min,fl,lots)=>({id,name,ai,lab,price,min,ctrl:fl.includes('c'),cold:fl.includes('f'),star:fl.includes('s'),lots:lots.map(([n,d,a,b,c])=>({n,e:day(d),s:[a,b,c]}))});
+const IMP=['IMFAR','LCFarma','Corimex','El Boticario Tech','Farmedical','BQS','Abbott (GEDESA)','SAE','Promedical','Nipro','San Fernando'];
+const FACT=["SAE|Elidol Duo x 56 pastillas frambuesa||RR1S601|2029-05-31|1|155.00", "SAE|Elidol x 56 pastillas miel-limón||EH1S401|2027-07-31|1|143.40", "Promedical|Osteovit 400 tab x 100||2100375|2027-07-04|3|462.15", "Promedical|Osteovit 400 tab x 100||2100395|2027-07-04|1|462.15", "Promedical|Tamsulosina LP 0,4 mg caja x 30 cápsulas|Tamsulosina|EBD6002|2029-03-31|6|164.29", "Promedical|PVM Plus Chocolatex 400 g||2401085|2027-04-10|2|196.11", "Promedical|PVM Junior Plus Vainilla x 360 g||2403125|2027-04-28|2|160.10", "Promedical|Floril NF 0,03% solución oftálmica estéril x 15 ml||206096|2029-06-30|3|60.58", "Promedical|PVM polvo fresa x 460 g||2400766|2029-04-08|1|156.99", "Promedical|PVM polvo chocolate x 460 g||2901935|2028-09-14|1|156.99", "Promedical|PVM polvo vainilla x 460 g||2501446|2029-05-20|1|156.99", "Megalabs|Servicor 30 mg x 10 comprimidos||2063|2028-04-30|4|230.00", "Megalabs|Otalex x 10 ml solución gotas||24644|2028-03-31|1|90.00", "Megalabs|Bolaria 16 mg x 20 comprimidos recubiertos||25420|2028-08-31|1|160.00", "Megalabs|Davintex 120 mg x 30 comprimidos recubiertos||M12439|2029-04-30|1|410.00", "Terbol|NAN 2 Optipro HMO 400 g||6175477650|2027-09-30|4|133.45", "Terbol|NAN 1 400 HMO||6154477650|2027-12-31|8|141.72", "Terbol|NAN 1 1,1 kg HMO||6115477661|2027-10-31|4|325.22", "Terbol|Aviral 800 x 10 comprimidos||AC1B042401|2027-04-30|1|55.50", "Terbol|Supracef 1 g IM/IV con agua 5 ml||2407313|2027-07-31|4|40.00", "Terbol|4 Derm crema tubo 10 g||2E2616|2029-07-31|5|36.00", "Terbol|Dolpiret Forte suspensión fco 60 ml||2C25032|2027-10-31|5|50.60", "Terbol|Dolpiret suspensión fco 60 ml||2C24060|2027-12-31|5|39.60", "Terbol|Dicloxacil 250 mg PPS||DCLS112410|2027-05-31|4|32.00", "Terbol|Ibupronal 400 mg blíster cápsulas x 100||2J25005-1|2028-02-29|1|143.00", "Terbol|Ibupronal 600 mg blíster cápsulas x 10||2J26001-1|2029-02-28|2|28.00", "Terbol|Isoton C + calcio x 14 comprimidos efervescentes||HDSW1466K|2030-04-30|2|123.00", "IFA|Cefalexina 500 mg x 100 comprimidos recubiertos|Cefalexina|||1|386.82", "Bagó|Cronocorteroid inyectable x 1 frasco||PK015-0|2028-05-31|1|131.50", "Bagó|Maxibiotic NF 500 x 16 comprimidos||DPYL|2028-03-31|1|152.00", "Bagó|Cardio Aspirina x 20 comprimidos||ARMTU3|2027-09-30|1|47.50", "Bagó|Clofexan Forte x 30 comprimidos||AJ6V|2028-08-31|1|218.00", "Bagó|Nastizol gotas x 15 ml||AAIU|2028-02-29|1|46.00", "Bagó|Talflex B1 B6 B12 x 1 ampolla + 1 ampolla||AJ0V-AKDQ|2028-07-31|2|79.00", "Bagó|Triapen 6.3.3 inyectable frasco/ampolla||AHUU-AFVN|2029-04-30|3|30.00", "Bagó|Triapen 6.3.3 inyectable frasco/ampolla||AHUU-AFWN|2029-04-30|1|30.00", "Bagó|Flogocox 120 mg x 15 comprimidos||AKAN|2029-06-30|1|288.00", "Bagó|Prestat 75 mg x 40 comprimidos||K24A5VS|2027-10-31|1|659.00", "Bagó|Triapen FTE inyectable frasco/ampolla||AJJQ-AHBI|2029-05-31|1|45.00", "INTI|Antifludes cápsulas x 100||||1|349.50", "INTI|Florestor sobres x 10||||2|113.50", "INTI|Mebidox 600 cápsulas blíster caja x 30||||1|114.25", "INTI|Quetorol 30 tabletas SL caja x 30||||1|41.80", "INTI|Somniclona 7,5 tabletas recubiertas caja x 10||||1|34.10", "INTI|Veramidon tabletas recubiertas caja x 10||||1|42.75", "INTI|Quetorol 20 tabletas SL caja x 10||||1|37.90", "INTI|Dolofen Ultra Unigel caja x 60||||1|200.00", "INTI|Pantera Gold dispensador x 24||||1|189.50", "INTI|Quetorol 30 tabletas SL caja x 100||||1|418.00", "INTI|Mentisan Plus gotas frasco x 15 ml||||3|37.19", "INTI|Pantera dispensador x 24||||9|148.50", "COFAR|Cuore 100 mg x 32 comprimidos recubiertos||CN008149|2028-04-09|1|84.48", "COFAR|Dinoxan Fast 30 mg x 30 comprimidos SL||CN007922|2027-12-13|1|160.80", "COFAR|Esorix 120 mg x 7 comprimidos||CN008245|2028-03-02|1|113.19", "COFAR|Fixim 400 mg x 10 cápsulas||CN009065|2028-10-07|1|320.10", "COFAR|Novadol gel 2% x 60 g||CN008908|2028-07-30|1|91.27", "COFAR|Novadol gel 2% x 60 g||CN008909|2028-08-01|2|91.27", "COFAR|Dexamino Fuerte 20 ml x 10 ampollas||CN008202|2028-06-14|1|983.40", "COFAR|Novadol Forte x 30 comprimidos||CN009209|2028-10-11|2|237.60", "COFAR|Trassil 1 g x 60 sobres||CN009236|2030-10-25|2|507.00", "COFAR|Deflazan 30 mg x 10 comprimidos||CN009126|2028-09-25|1|432.40", "COFAR|Flavicold Plus Día naranja x 60 sobres||CN008996|2029-10-16|1|435.00", "COFAR|Flavicold Plus Noche limón x 60 sobres||CN009108|2029-09-23|1|435.00", "COFAR|Flavicolin cherry x 60 sobres||CN009040|2028-09-01|1|435.00", "Delta|Alcohol medicinal frasco x 60 ml|Alcohol medicinal|90402262|2028-02-28|10|4.49", "Delta|Azitromicina 500 mg x 10 comprimidos|Azitromicina|11204261|2028-04-30|3|70.73", "Delta|Mantequilla de cacao x 50 barras|Mantequilla de cacao|52607262|2028-09-30|1|223.97", "Delta|Neoxim (cefixima 400 mg) cápsulas x 6|Cefixima|BCC0426001|2029-03-31|1|59.31", "Delta|Carbamazepina 200 mg x 50 comprimidos|Carbamazepina|10708261|2028-09-30|2|59.04", "Delta|Amoxicilina 500 mg x 500 cápsulas|Amoxicilina|||1|428.97", "Delta|Ciprofloxacina 500 mg x 100 comprimidos|Ciprofloxacina|||1|145.70", "Delta|Doxiciclina 100 mg x 50 cápsulas|Doxiciclina|||1|68.26", "Delta|Fludelta NF gotas frasco x 30 ml||||2|31.35", "Delta|Fludelta NF suspensión frasco x 100 ml||||2|41.64", "Delta|Nistatina 500.000 UI/5 ml suspensión frasco x 60 ml|Nistatina|||2|33.86", "Delta|Paracetamol 125 mg/5 ml jarabe frasco x 100 ml|Paracetamol|||3|19.79", "Delta|Aciclovir 800 mg x 50 comprimidos|Aciclovir|||1|276.69", "Delta|Ampicilina 500 mg x 500 cápsulas|Ampicilina|||1|437.90", "Delta|Paracetamol 250 mg/5 ml jarabe frasco x 100 ml|Paracetamol|||3|25.97", "Nipro|Jeringa insulina 1 ml 30G x 1/2\" blíster||||100|1.60", "Nipro|Jeringa 3 cc Luer lock 21G x 1-1/2\" blíster||||100|0.80", "ITA|Óxido de zinc 10 g x 50 bolsas|Óxido de zinc|||1|113.53", "ITA|Diforzan gel 60 g||||6|13.99", "ITA|Ibuprofeno suspensión 100 mg x 60 ml con caja|Ibuprofeno|||2|7.99", "ITA|Bactodine suspensión 200/40 mg/5 ml x 100 ml con caja||||2|10.99", "San Fernando|Omebi-20 x 15 sachets||||1|130.00", "San Fernando|Recuflora polvo x 20 sobres||||1|148.00", "San Fernando|Coldcap jarabe 100 ml||||1|45.00", "San Fernando|Ibuflamar-P suspensión 60 ml||||1|40.00", "Farmedical|Primalac Ultimate 1 lata x 400 g||30487109|2028-02-09|1|188.00", "Farmedical|Primalac Ultimate 2 lata x 400 g||30487189|2028-02-11|1|183.00", "ABD|Solución fisiológica 0,9% x 1000 ml infusor|Solución fisiológica|1150154|2031-10-31|5|15.50", "ABD|Solución fisiológica 0,9% x 500 ml infusor|Solución fisiológica|6340121|2031-10-31|5|13.40", "ABD|Ferro ABD hierro 100 mg/5 ml x 5 ml|Hierro|SA26B002E|2029-01-31|7|52.00", "IMFAR|Hexacol crema x 20 g||56467|2027-11-30|2|61.65", "IMFAR|Penbronk 5 mg comprimidos x 10||63885|2028-02-29|1|13.05"];
+const hitP=x=>S.prods.find(p=>[p.ai,p.name].some(t=>{const w=t.toLowerCase().split(' ')[0];return w.length>3&&x.includes(w)}));
+
+const MORE=[['Crespal',['Diclofenaco 50 mg x20|Diclofenaco|16','Lansoprazol 30 mg x14|Lansoprazol|34','Cinarizina 25 mg x30|Cinarizina|18']],
+['Amorca',['Amoxicilina clavulánico 875/125 x14|Amoxicilina clavulánico|75','Prednisolona jarabe 120 ml|Prednisolona|28','Salbutamol jarabe 120 ml|Salbutamol|20']],
+['Minerva',['Complejo B x30|Vitaminas del complejo B|22','Calcio y vitamina D x30|Calcio, vitamina D|40','Magnesio 400 mg x30|Magnesio|35']],
+['Hahnemann',['Árnica gránulos|Árnica montana|30','Belladona gotas|Belladonna|28','Nux vomica gránulos|Nux vomica|26']],
+['Esfasa',['Gentamicina 80 mg ampolla|Gentamicina|9','Ceftriaxona 1 g ampolla|Ceftriaxona|18','Ketoprofeno 100 mg ampolla|Ketoprofeno|8']],
+['Malena',['Minoxidil 5% solución 60 ml|Minoxidil|85','Shampoo de ketoconazol 2%|Ketoconazol|60','Biotina 5 mg x30|Biotina|45']],
+['ITA',['Suero fisiológico 0,9% 500 ml|Cloruro de sodio|12','Suero glucosado 5% 500 ml|Glucosa|13','Agua destilada ampolla 10 ml|Agua para inyección|3']],
+['ABD',['Ácido acetilsalicílico 100 mg x30|Ácido acetilsalicílico|15','Atenolol 50 mg x30|Atenolol|18','Hidroclorotiazida 25 mg x30|Hidroclorotiazida|12']],
+['Litel',['Aciclovir 400 mg x30|Aciclovir|40','Terbinafina 250 mg x14|Terbinafina|45','Mebendazol 100 mg x6|Mebendazol|10']],
+['MediPiel',['Crema de urea 10% 60 g|Urea|55','Protector solar FPS 50 120 ml|Filtros solares|110','Crema de hidrocortisona 1% 20 g|Hidrocortisona|25']],
+['Solquifar',['Alcohol antiséptico 70% 500 ml|Alcohol etílico|14','Povidona yodada 10% 120 ml|Povidona yodada|22','Agua oxigenada 10 vol 120 ml|Peróxido de hidrógeno|6']],
+['Pharmatech',['Esomeprazol 40 mg x14|Esomeprazol|55','Valsartán 80 mg x30|Valsartán|50','Pregabalina 75 mg x14|Pregabalina|70']],
+['Naturalcos',['Manzanilla té x25|Manzanilla|12','Jarabe de miel y propóleo 120 ml|Propóleo|35','Crema de caléndula 30 g|Caléndula|28']],
+['Biotoscana',['Levofloxacino 500 mg x7|Levofloxacino|60','Tamsulosina 0,4 mg x30|Tamsulosina|65','Montelukast 10 mg x30|Montelukast|55']],
+['Bayer',['Ácido acetilsalicílico 500 mg x20|Ácido acetilsalicílico|18','Dexpantenol crema 30 g|Dexpantenol|55','Nifedipino 30 mg x30|Nifedipino|48']],
+['Roche',['Tiras reactivas de glucosa x50|Glucosa (tiras)|150','Oseltamivir 75 mg x10|Oseltamivir|180','Ibandronato 150 mg x1|Ibandronato|140']],
+['Eurofarma',['Dipirona gotas 20 ml|Dipirona|14','Cetirizina gotas 20 ml|Cetirizina|22','Nimesulida 100 mg x12|Nimesulida|18']],
+['Megalabs',['Vitamina B12 inyectable|Cianocobalamina|25','Meloxicam 15 mg x10|Meloxicam|20','Diosmina y hesperidina 500 mg x30|Diosmina|70']],
+['Saval',['Sertralina 50 mg x30|Sertralina|55','Metoprolol 50 mg x30|Metoprolol|22','Bisacodilo 5 mg x30|Bisacodilo|14']],
+['Corimex',['Tensiómetro digital de brazo|Equipo médico|280','Termómetro digital|Equipo médico|35','Oxímetro de pulso|Equipo médico|180']],
+['El Boticario Tech',['Barbijos quirúrgicos x50|Insumo médico|25','Guantes de látex x100|Insumo médico|60','Jeringas 5 ml x100|Insumo médico|70']],
+['Farmedical',['Gasa estéril 10x10 x100|Insumo médico|40','Venda elástica 10 cm|Insumo médico|12','Esparadrapo 2,5 cm|Insumo médico|10']],
+['BQS',['Prueba rápida de embarazo|Diagnóstico|8','Prueba rápida de antígeno|Diagnóstico|60','Test de orina 10 parámetros x100|Diagnóstico|120']],
+['Abbott (GEDESA)',['Tiras reactivas de glucosa x50|Diagnóstico|140','Lancetas x100|Insumo médico|25','Sensor de glucosa continuo|Diagnóstico|420']]];
+const seed=()=>({prods:[
+P(1,'Paracetamol 500 mg x20','Paracetamol','INTI',12.5,40,'',[['PA2405',45,30,10,8],['PA2611',400,120,40,35]]),
+P(2,'Amoxicilina 500 mg x21','Amoxicilina','INTI',46,15,'',[['AM2503',70,12,6,0],['AM2609',520,50,20,15]]),
+P(3,'Insulina NPH 100 UI/ml','Insulina humana','INTI',140,5,'f',[['IN2610',60,10,4,3]]),
+P(4,'Clonazepam 2 mg x30','Clonazepam','Bagó',58,8,'c',[['CL2602',330,18,8,6]]),
+P(5,'Losartán 50 mg x30','Losartán','Bagó',35,20,'',[['LO2508',300,45,20,18]]),
+P(6,'Omeprazol 20 mg x14','Omeprazol','Bagó',22,20,'',[['OM2512',-12,8,0,0],['OM2607',460,40,22,16]]),
+P(7,'Ibuprofeno 400 mg x20','Ibuprofeno','COFAR',18,25,'',[['IB2510',200,60,25,20]]),
+P(8,'Metformina 850 mg x30','Metformina','COFAR',28,20,'',[['ME2601',380,6,18,25]]),
+P(9,'Loratadina 10 mg x10','Loratadina','COFAR',15,12,'',[['LR2604',600,40,15,12]]),
+P(10,'Salbutamol inhalador 100 mcg','Salbutamol','Vita',55,10,'',[['SA2605',420,25,10,9]]),
+P(11,'Diclofenaco gel 1% 50 g','Diclofenaco','Vita',32,12,'',[['DI2608',550,30,12,10]]),
+P(12,'Paracetamol 500 mg x10','Paracetamol','Vita',7,30,'',[['PC2609',500,50,20,20]]),
+P(13,'Tramadol 50 mg x10','Tramadol','LAFAR',64,6,'c',[['TR2606',250,12,5,4]]),
+P(14,'Enalapril 10 mg x30','Enalapril','LAFAR',20,20,'',[['EN2603',28,25,4,10],['EN2612',430,40,18,15]]),
+P(15,'Atorvastatina 20 mg x30','Atorvastatina','LAFAR',48,15,'',[['AT2607',390,30,14,10]]),
+P(16,'Ibuprofeno 400 mg x10','Ibuprofeno','IFA',10,20,'',[['IC2607',480,35,15,12]]),
+P(17,'Cefalexina 500 mg x12','Cefalexina','IFA',38,12,'',[['CE2608',310,20,9,8]]),
+P(18,'Ciprofloxacino 500 mg x10','Ciprofloxacino','IFA',30,12,'',[['CI2605',360,22,10,7]]),
+P(19,'Dexametasona 4 mg/ml ampolla','Dexametasona','Delta',6,25,'',[['DE2604',160,60,24,20]]),
+P(20,'Metronidazol 500 mg x20','Metronidazol','Delta',25,15,'',[['MT2606',410,28,12,10]]),
+P(21,'Fluconazol 150 mg x1','Fluconazol','Delta',14,10,'',[['FL2609',85,20,3,6]]),
+P(22,'Cetirizina 10 mg x10','Cetirizina','Sigma',16,15,'',[['CZ2610',500,30,14,12]]),
+P(23,'Ambroxol jarabe 120 ml','Ambroxol','Sigma',24,10,'',[['AB2606',270,18,8,6]]),
+P(24,'Sales de rehidratación oral x1','Sales de rehidratación','Sigma',4.5,40,'',[['SR2611',600,90,40,30]]),
+P(25,'Ketorolaco 10 mg x10','Ketorolaco','Alcos',14,15,'',[['KE2602',55,25,8,6],['KE2610',420,40,16,14]]),
+P(26,'Hioscina 10 mg x20','Hioscina','Alcos',18,12,'',[['HI2608',380,22,10,8]]),
+P(27,'Pantoprazol 40 mg x14','Pantoprazol','Alcos',35,12,'',[['PN2607',450,26,11,9]]),
+P(28,'Naproxeno 550 mg x20','Naproxeno','Albus',30,12,'',[['NA2605',340,20,9,7]]),
+P(29,'Prednisona 20 mg x10','Prednisona','Albus',16,10,'',[['PD2511',-5,10,0,0],['PD2609',500,24,10,8]]),
+P(30,'Furosemida 40 mg x20','Furosemida','Albus',12,12,'',[['FU2606',390,30,12,10]]),
+P(31,'Vitamina C 500 mg x30','Ácido ascórbico','Terbol',20,15,'',[['VC2608',480,35,14,12]]),
+P(32,'Ácido fólico 5 mg x30','Ácido fólico','Terbol',10,10,'',[['AF2609',520,28,12,10]]),
+P(33,'Sulfato ferroso 300 mg x30','Sulfato ferroso','Terbol',12,12,'',[['SF2607',430,26,10,9]]),
+P(34,'Albendazol 400 mg x1','Albendazol','Febsa',8,20,'',[['AL2606',300,45,18,15]]),
+P(35,'Ivermectina 6 mg x4','Ivermectina','Febsa',15,10,'',[['IV2604',200,6,8,7]]),
+P(36,'Nitazoxanida 500 mg x6','Nitazoxanida','Febsa',28,8,'',[['NI2608',360,16,7,6]]),
+P(37,'Captopril 25 mg x30','Captopril','Ifarbo',14,12,'',[['CA2605',410,24,10,8]]),
+P(38,'Glibenclamida 5 mg x30','Glibenclamida','Ifarbo',13,12,'',[['GL2607',440,22,9,8]]),
+P(39,'Amlodipino 5 mg x30','Amlodipino','Ifarbo',24,15,'',[['AM2610',470,30,14,12]]),
+P(40,'Azitromicina 500 mg x3','Azitromicina','Bonafix',42,10,'',[['AZ2606',75,14,6,5],['AZ2612',540,24,10,9]]),
+P(41,'Clotrimazol crema 1% 20 g','Clotrimazol','Bonafix',16,10,'',[['CT2609',500,20,8,8]]),
+P(42,'Loperamida 2 mg x12','Loperamida','Bonafix',11,10,'',[['LP2608',420,18,8,6]]),
+P(43,'Dipirona 500 mg x20','Dipirona','Scanferla',9,25,'',[['DP2607',380,40,16,14]]),
+P(44,'Metoclopramida 10 mg x20','Metoclopramida','Scanferla',11,12,'',[['MC2606',350,22,9,8]]),
+P(45,'Diazepam 10 mg x20','Diazepam','Scanferla',45,6,'c',[['DZ2605',280,10,4,4]]),
+P(46,'Rosuvastatina 10 mg x30','Rosuvastatina','IMFAR',65,10,'',[['RO2608',460,16,7,6]]),
+P(47,'Levotiroxina 100 mcg x50','Levotiroxina','IMFAR',55,8,'',[['LE2609',520,14,6,5]]),
+P(48,'Clopidogrel 75 mg x28','Clopidogrel','IMFAR',70,8,'',[['CG2607',40,12,5,0],['CG2701',600,18,8,6]]),
+P(49,'Vitamina D3 gotas 10 ml','Colecalciferol','LCFarma',60,8,'',[['VD2610',540,14,6,5]]),
+P(50,'Probióticos sobres x10','Lactobacillus','LCFarma',85,6,'f',[['PR2611',150,10,5,4]]),
+P(51,'Omega 3 cápsulas x30','Ácidos grasos omega 3','LCFarma',90,6,'',[['OM3609',500,12,5,4]])
+],sales:[],ctrl:[],orders:[],tr:[]});
+const seedRx=()=>[
+{id:1,num:'RD-0001',pac:'Rosa Mamani',med:'Dr. Ernesto Salazar',mat:'M-4521',canal:'App NEXUSALUD',vig:day(25),lines:[{id:5,q:1},{id:8,q:1}],st:'Recibida',date:T},
+{id:2,num:'RD-0002',pac:'Pedro Flores',med:'Dra. Karen Ortuño',mat:'M-3178',canal:'WhatsApp',vig:day(20),lines:[{id:4,q:1}],st:'Recibida',date:T}];
+const seedApps=()=>[
+{id:1,pac:'María Quispe',canal:'App NEXUSALUD',tipo:'Cotización de receta',ent:'Recojo en farmacia',pago:'QR',items:[{id:5,q:1},{id:8,q:2}],st:'Solicitada'},
+{id:2,pac:'Carlos Rojas',canal:'App NEXUSALUD',tipo:'Pedido',ent:'Envío a domicilio',pago:'USDT',items:[{id:1,q:2},{id:14,q:1}],st:'Cotizada'},
+{id:3,pac:'Lucía Vargas',canal:'App NEXUSALUD',tipo:'Pedido',ent:'Recojo en farmacia',pago:'Tarjeta',items:[{id:2,q:1}],st:'Confirmada'}];
+let S;try{S=JSON.parse(localStorage.getItem(K))||seed()}catch(e){S=seed()}
+S.chain=S.chain||[];S.chat=S.chat||[];if(!S.rx)S.rx=seedRx();if(!S.apps)S.apps=seedApps();S.provs=S.provs||[];
+if(!S.prods.some(p=>p.name==='Elidol Duo x 56 pastillas frambuesa')){let n=Math.max(0,...S.prods.map(p=>p.id));FACT.forEach(r=>{const[lab,nm,ai,lot,e,q,pc]=r.split('|');let p=S.prods.find(x=>x.name===nm&&x.lab===lab);if(!p){p=P(++n,nm,ai||'Por completar',lab,+pc,1,'',[]);S.prods.push(p)}p.lots.push({n:lot||'Sin lote',e:e,s:[+q,0,0]})})}
+if(!S.prods.some(p=>p.lots.some(l=>l.n==='65698'))){let n=Math.max(0,...S.prods.map(p=>p.id));[['Broncofar comprimidos x 20','65698','2029-06-30',1,49.8],['Grifantil NF solución oral x 60 ml','61926','2027-09-30',2,36]].forEach(([nm,lot,ex,q,pc])=>{const x=P(++n,nm,'Por completar','IMFAR',pc,5,'',[]);x.lots=[{n:lot,e:ex,s:[q,0,0]}];S.prods.push(x)})}
+if(!S.prods.some(p=>p.lab==='Crespal')){let n=Math.max(0,...S.prods.map(p=>p.id)),k=0;MORE.forEach(([lab,it])=>it.forEach(x=>{const[a,b,c]=x.split('|');k++;S.prods.push(P(++n,a,b,lab,+c,10+k%12,'',[[lab.slice(0,2).toUpperCase()+(2600+k),[420,300,510,360,90,480,240,600,45,390][k%10],12+k*7%40,6+k*3%20,4+k*5%14]]))}))}
+if(!S.prods.some(p=>p.name.startsWith('Mentisan'))){let n=Math.max(0,...S.prods.map(p=>p.id));[
+P(++n,'Mentisan ungüento 15 g','Ungüento mentolado','INTI',12,30,'s',[['MS2606',380,60,30,24],['MS2612',560,90,40,36]]),
+P(++n,'Noxom','Por completar','INTI',25,15,'s',[['NX2607',420,30,14,12]]),
+P(++n,'Muxatil','Por completar','INTI',28,15,'s',[['MU2608',400,28,12,10]]),
+P(++n,'Tónico Inti','Por completar','INTI',30,10,'s',[['TI2605',350,24,10,8]]),
+P(++n,'Coba Vimin','Por completar','INTI',35,10,'s',[['CV2609',460,20,9,8]]),
+P(++n,'C Vimin','Por completar','INTI',22,12,'s',[['VM2610',500,40,16,14]]),
+P(++n,'PanVimin','Por completar','INTI',32,10,'s',[['PV2607',440,22,10,9]]),
+P(++n,'Hemorsan','Por completar','INTI',26,10,'s',[['HM2606',60,16,6,0],['HM2611',510,20,8,7]]),
+P(++n,'Quemacuran-L','Por completar','INTI',24,10,'s',[['QL2608',430,18,8,6]])].forEach(x=>S.prods.push(x))}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let pq='',pt='',ed=null,sm='ledger',rd=[],lb='',V='pos',B=0,cart=[],q='',iq='',fl='all',pm='Efectivo',dc='Nota de venta',rxv='',pav='',nf=false;
+const pr=id=>S.prods.find(p=>p.id==id),tot=(p,b)=>p.lots.reduce((a,l)=>a+l.s[b],0);
+const dleft=l=>l.e?Math.round((new Date(l.e)-new Date(T))/864e5):99999;
+const fefo=(p,b)=>p.lots.filter(l=>l.s[b]>0&&dleft(l)>=0).sort((a,c)=>(a.e||'9999')<(c.e||'9999')?-1:1);
+const sell=(p,b)=>fefo(p,b).reduce((a,l)=>a+l.s[b],0),low=p=>sell(p,B)<p.min;
+const bdg=l=>{const d=dleft(l);if(!l.e)return '<span class="b w">Sin fecha</span>';return d<0?'<span class="b d">Vencido</span>':d<=90?`<span class="b w">Vence en ${d} d</span>`:`<span class="b">${l.e}</span>`};
+const tags=p=>(p.star?' <span class="b">Destacado INTI</span>':'')+(IMP.includes(p.lab)?' <span class="b w">Importadora</span>':'')+(p.ctrl?' <span class="b c">Controlado</span>':'')+(p.cold?' <span class="b c">Cadena de frío</span>':'');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)};
+const todaySales=()=>S.sales.filter(s=>s.date===T&&s.br===B);
+const expiring=()=>{const r=[];S.prods.forEach(p=>p.lots.forEach(l=>{if(l.s[B]>0&&dleft(l)<=90)r.push({p,l})}));return r.sort((a,b)=>a.l.e<b.l.e?-1:1)};
+const titles={pos:'Punto de venta',dash:'Panel gerencial',inv:'Inventario y lotes',ctrl:'Libro de controlados',buy:'Compras',tr:'Sucursales y traspasos',arq:'Arquitectura del sistema'};
+
+/* ---------- POS ---------- */
+const resRows=()=>S.prods.filter(p=>!q||(p.name+p.ai+p.lab).toLowerCase().includes(q.toLowerCase())).slice(0,8).map(p=>{const s=sell(p,B),l=fefo(p,B)[0];
+ return `<tr><td><b>${esc(p.name)}</b>${tags(p)}<br><small>${esc(p.ai)}, ${esc(p.lab)}</small></td><td>${l?`Lote ${l.n}<br><small>${l.e?'vence '+l.e:'sin fecha de vencimiento'}</small>`:'<small>Sin stock vendible</small>'}</td><td>${s}</td><td>${money(p.price)}</td><td><button class="s" ${s?'':'disabled'} onclick="add(${p.id})">Agregar</button></td></tr>`}).join('');
+const cartHtml=()=>{const its=cart.map(c=>({p:pr(c.id),q:c.q})),total=its.reduce((a,i)=>a+i.p.price*i.q,0),hc=its.some(i=>i.p.ctrl);
+ return (its.length?its.map(({p,q})=>`<div class="ln"><span>${esc(p.name)}<br><small>${money(p.price)} c/u</small></span><span><button class="s" onclick="chg(${p.id},-1)">-</button> ${q} <button class="s" onclick="chg(${p.id},1)">+</button> <b>${money(p.price*q)}</b></span></div>`).join(''):'<small>Busca un medicamento y agrégalo a la venta.</small>')
+ +(hc?`<div class="card" style="margin:10px 0;background:#F1F4FC"><b>Receta retenida</b><div class="fm" style="margin:8px 0 0"><label>N° de receta<input value="${esc(rxv)}" oninput="rxv=this.value"></label><label>Paciente<input value="${esc(pav)}" oninput="pav=this.value"></label></div></div>`:'')
+ +`<div class="tot">${money(total)}</div><div class="fm"><label>Pago<select onchange="pm=this.value">${['Efectivo','QR','Tarjeta'].map(x=>`<option ${x===pm?'selected':''}>${x}</option>`).join('')}</select></label><label>Documento<select onchange="dc=this.value">${['Nota de venta','Factura'].map(x=>`<option ${x===dc?'selected':''}>${x}</option>`).join('')}</select></label></div><button class="p" style="width:100%" onclick="cobrar()">Cobrar</button>`};
+const add=id=>{const p=pr(id),c=cart.find(x=>x.id==id);if((c?c.q:0)+1>sell(p,B))return toast('No hay más stock vendible en esta sucursal');c?c.q++:cart.push({id,q:1});$('#cart').innerHTML=cartHtml()};
+const chg=(id,d)=>{const c=cart.find(x=>x.id==id),p=pr(id);if(d>0&&c.q+1>sell(p,B))return toast('No hay más stock vendible');c.q+=d;if(c.q<1)cart=cart.filter(x=>x.id!=id);$('#cart').innerHTML=cartHtml()};
+function cobrar(){if(!cart.length)return toast('Agrega al menos un producto');
+ const its=cart.map(c=>({p:pr(c.id),q:c.q}));
+ if(its.some(i=>i.p.ctrl)&&!(rxv.trim()&&pav.trim()))return toast('Los controlados requieren N° de receta y paciente');
+ const lines=[];
+ its.forEach(({p,q})=>{let n=q;const used=[];for(const l of fefo(p,B)){if(!n)break;const t=Math.min(n,l.s[B]);l.s[B]-=t;n-=t;used.push(l.n)}
+  lines.push({name:p.name,q,price:p.price,lotes:used.join('/')});
+  if(p.ctrl)S.ctrl.unshift({date:T,br:B,name:p.name,q,rx:rxv,pac:pav,lotes:used.join('/')})});
+ const sale={id:S.sales.length+1,date:T,br:B,lines,total:its.reduce((a,i)=>a+i.p.price*i.q,0),pay:pm,doc:dc};
+ S.sales.unshift(sale);save();cart=[];rxv=pav='';render();nota(sale)}
+function nota(s){$('#dg').innerHTML=`<h3>SATISFARMA</h3><small>${esc(BR[s.br])}<br>${s.doc} N° ${String(s.id).padStart(5,'0')}, ${s.date}</small><div style="margin:10px 0">${s.lines.map(l=>`<div class="ln"><span>${l.q} x ${esc(l.name)}<br><small>Lote ${l.lotes}</small></span><b>${money(l.q*l.price)}</b></div>`).join('')}</div><div class="tot">${money(s.total)}</div><small>Pago: ${s.pay}.${s.doc==='Factura'?' La factura electrónica se enviaría al SIN (simulado en este mockup).':''}</small><div style="margin-top:8px"><small>Sistema ERP de NEXUS INFINITY CORPORATION</small></div><div class="row" style="margin-top:12px"><button class="p" onclick="window.print()">Imprimir</button><button class="s" onclick="$('#dg').close()">Cerrar</button></div>`;$('#dg').showModal()}
+
+/* ---------- vistas ---------- */
+const views={
+pos(){return `<div class="g g2"><div class="card"><div class="row"><input style="flex:1" placeholder="Buscar por nombre o principio activo" value="${esc(q)}" oninput="q=this.value;$('#res').innerHTML=resRows()"></div><div class="tw"><table><thead><tr><th>Producto</th><th>Lote (FEFO)</th><th>Stock</th><th>Precio</th><th></th></tr></thead><tbody id="res">${resRows()}</tbody></table></div><small>El sistema sugiere siempre el lote que vence primero (FEFO) y bloquea lotes vencidos.</small></div><div class="card"><h3>Venta actual</h3><div id="cart">${cartHtml()}</div></div></div>`},
+dash(){const ex=expiring(),lw=S.prods.filter(low),ts=todaySales(),cd=S.ctrl.filter(c=>c.date===T&&c.br===B).length;
+ const act=d=>d<0?'Retirar y registrar baja':d<=30?'Rebajar precio o devolver al proveedor':'Rotar al frente de góndola';
+ return `<div class="g g4" style="margin-bottom:14px"><div class="k"><b>${money(ts.reduce((a,s)=>a+s.total,0))}</b><span>Ventas de hoy (${ts.length})</span></div><div class="k w"><b>${ex.length}</b><span>Lotes vencidos o por vencer (90 días)</span></div><div class="k d"><b>${lw.length}</b><span>Productos bajo el mínimo</span></div><div class="k c"><b>${cd}</b><span>Controlados dispensados hoy</span></div></div>
+ <div class="g g2"><div class="card"><h3>Vencimientos de ${esc(BR[B])}</h3><div class="tw"><table><thead><tr><th>Producto</th><th>Lote</th><th>Stock</th><th>Vence</th><th>Acción sugerida</th></tr></thead><tbody>${ex.map(({p,l})=>`<tr><td>${esc(p.name)}</td><td>${l.n}</td><td>${l.s[B]}</td><td>${bdg(l)}</td><td>${act(dleft(l))}</td></tr>`).join('')||'<tr><td colspan="5"><small>Sin vencimientos próximos.</small></td></tr>'}</tbody></table></div></div>
+ <div class="card"><h3>Reposición necesaria</h3>${lw.map(p=>`<div class="ln"><span>${esc(p.name)}</span><span class="b d">${sell(p,B)} de ${p.min}</span></div>`).join('')||'<small>Todo sobre el mínimo.</small>'}</div></div>
+ <div class="card"><h3>Últimas ventas</h3>${S.sales.slice(0,5).map(s=>`<div class="ln"><span>${s.doc} N° ${String(s.id).padStart(5,'0')}, ${esc(BR[s.br])}</span><b>${money(s.total)}</b></div>`).join('')||'<small>Aún no hay ventas. Registra una desde el punto de venta.</small>'}</div>`},
+inv(){return `<div class="row"><input id="iq" placeholder="Buscar producto, laboratorio o lote" style="min-width:220px" value="${esc(iq)}" oninput="iq=this.value;$('#ib').innerHTML=invRows()"><select onchange="lb=this.value;$('#ib').innerHTML=invRows()"><option value="">Todos los laboratorios</option>${[...new Set(S.prods.map(p=>p.lab))].map(l=>`<option value="${esc(l)}" ${l===lb?'selected':''}>${esc(l)}${IMP.includes(l)?' (importadora)':''}</option>`).join('')}</select><select onchange="fl=this.value;$('#ib').innerHTML=invRows()">${[['all','Todos los lotes'],['soon','Por vencer (90 días)'],['exp','Vencidos'],['low','Bajo el mínimo']].map(([v,t])=>`<option value="${v}" ${v===fl?'selected':''}>${t}</option>`).join('')}</select><button class="p" onclick="nf=!nf;render()">Nuevo producto</button></div>
+ ${nf?`<div class="card"><h3>Nuevo producto con su primer lote</h3><div class="fm"><label>Nombre y presentación<input id="n1"></label><label>Principio activo<input id="n2"></label><label>Laboratorio<input id="n3"></label><label>Precio (Bs)<input id="n4" type="number" min="0" step="0.5"></label><label>Stock mínimo<input id="n5" type="number" min="0" value="10"></label><label>N° de lote<input id="n6"></label><label>Vencimiento<input id="n7" type="date"></label><label>Cantidad en ${esc(BR[B])}<input id="n8" type="number" min="1"></label></div><div class="row"><label style="flex-direction:row;gap:6px"><input id="n9" type="checkbox"> Medicamento controlado</label><label style="flex-direction:row;gap:6px"><input id="n10" type="checkbox"> Cadena de frío</label><button class="p" onclick="saveProd()">Guardar producto</button></div></div>`:''}
+ ${ed?edForm():''}
+ <p style="margin-bottom:8px"><small>Los productos asignados a cada laboratorio o importadora son ejemplos de demostración, no su catálogo real.</small></p>
+ <div class="card tw"><table><thead><tr><th>Producto</th><th>Laboratorio</th><th>Lote</th><th>Vencimiento</th><th>Stock aquí</th><th>Precio</th><th></th></tr></thead><tbody id="ib">${invRows()}</tbody></table></div>`},
+ctrl(){const r=S.ctrl.filter(c=>c.br===B);return `<div class="card"><div class="row"><h3 style="margin:0;margin-right:auto">Dispensaciones en ${esc(BR[B])}</h3><button class="s" onclick="window.print()">Imprimir libro</button></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Medicamento</th><th>Cant.</th><th>Lote</th><th>N° receta</th><th>Paciente</th></tr></thead><tbody>${r.map(c=>`<tr><td>${c.date}</td><td>${esc(c.name)}</td><td>${c.q}</td><td>${c.lotes}</td><td>${esc(c.rx)}</td><td>${esc(c.pac)}</td></tr>`).join('')||'<tr><td colspan="6"><small>Sin movimientos. El libro se llena solo al vender un controlado en el punto de venta (Clonazepam o Tramadol).</small></td></tr>'}</tbody></table></div></div>`},
+buy(){const sg=S.prods.filter(p=>sell(p,B)<p.min*1.5).map(p=>({p,n:Math.ceil(p.min*3-sell(p,B))}));
+ return `<div class="card"><h3>Pedido sugerido para ${esc(BR[B])}</h3><div class="tw"><table><thead><tr><th>Producto</th><th>Disponible</th><th>Mínimo</th><th>Pedir</th></tr></thead><tbody>${sg.map(({p,n})=>`<tr><td>${esc(p.name)}</td><td>${sell(p,B)}</td><td>${p.min}</td><td><b>${n}</b></td></tr>`).join('')||'<tr><td colspan="4"><small>No hay faltantes.</small></td></tr>'}</tbody></table></div><div class="row" style="margin-top:10px"><select id="pv">${provOpts()}</select><button class="p" ${sg.length?'':'disabled'} onclick="genOrder()">Generar orden de compra</button></div></div>
+ <div class="card"><h3>Órdenes emitidas</h3>${S.orders.map(o=>`<div class="ln"><span>OC-${String(o.id).padStart(4,'0')}, ${esc(o.prov)}<br><small>${o.date}, ${esc(BR[o.br])}, ${o.items.map(i=>i.n+' x '+esc(i.name)).join('; ')}</small></span><span class="b w">Pendiente de recepción</span></div>`).join('')||'<small>Aún no hay órdenes.</small>'}</div>
+ <div class="card"><h3>Directorio de laboratorios e importadoras de Bolivia</h3><div class="row"><input id="pq" placeholder="Buscar por nombre o ciudad" value="${esc(pq)}" oninput="pq=this.value;$('#pb').innerHTML=pvRows()"><select onchange="pt=this.value;$('#pb').innerHTML=pvRows()"><option value="">Todos los tipos</option>${TP.map(t=>`<option ${t===pt?'selected':''}>${t}</option>`).join('')}</select><small id="pn">${allPv().length} proveedores</small></div><div class="tw" style="max-height:340px;overflow:auto"><table><thead><tr><th>Proveedor</th><th>Tipo</th><th>Ciudad</th><th>Datos</th><th></th></tr></thead><tbody id="pb">${pvRows()}</tbody></table></div>
+ <h3 style="margin-top:14px">Agregar proveedor</h3><div class="fm"><label>Nombre<input id="a1"></label><label>Tipo<select id="a2">${TP.map(t=>`<option>${t}</option>`).join('')}</select></label><label>Ciudad<input id="a3"></label><label>NIT<input id="a4"></label><label>Teléfono<input id="a5"></label><label>Dirección<input id="a6"></label></div><button class="p" onclick="addPv()">Agregar proveedor</button><div><small>Directorio de referencia armado con listados públicos; verifica los datos de contacto antes de comprar.</small></div></div>`},
+tr(){const o=S.prods.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join(''),br=BR.map((b,i)=>`<option value="${i}">${b}</option>`).join('');
+ return `<div class="card tw"><h3>Stock por sucursal (incluye lotes vencidos)</h3><table><thead><tr><th>Producto</th>${BR.map(b=>`<th>${b}</th>`).join('')}</tr></thead><tbody>${S.prods.map(p=>`<tr><td>${esc(p.name)}</td>${BR.map((b,i)=>`<td>${tot(p,i)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ ${BR.length<2?'<div class="card"><h3>Traspasos</h3><small>Con una sola sucursal no hay traspasos internos. El formulario se activa al agregar otra sucursal.</small></div>':''}<div class="card" ${BR.length<2?'hidden':''}><h3>Registrar traspaso</h3><div class="fm"><label>Producto<select id="tp">${o}</select></label><label>Origen<select id="tf">${br}</select></label><label>Destino<select id="tt">${br.replace('value="1"','value="1" selected')}</select></label><label>Cantidad<input id="tq" type="number" min="1" value="5"></label></div><button class="p" onclick="doTr()">Registrar traspaso</button></div>
+ <div class="card"><h3>Historial</h3>${S.tr.map(t=>`<div class="ln"><span>${t.date}, ${t.q} x ${esc(t.name)}</span><span>${BR[t.f]} a ${BR[t.t]}</span></div>`).join('')||'<small>Sin traspasos.</small>'}</div>`},
+arq(){const c=(h,l)=>`<div class="card"><h3>${h}</h3>${l.map(x=>`<div class="ln"><span>${x}</span></div>`).join('')}</div>`;
+ return `<div class="g g3">${c('Frontend',['Punto de venta web instalable (PWA), con caja offline y sincronización','Panel de administración por rol: cajero, regente, gerente','Agente IA al pie de cada pantalla','App móvil y tienda en línea de la farmacia'])}
+ ${c('Backend (API REST)',['<code>POST /sales</code> descuenta stock por lote FEFO','<code>GET /inventory/lots?expiring=90</code>','<code>POST /controlled/dispense</code> exige receta','<code>POST /purchasing/orders</code>','<code>POST /transfers</code>','<code>POST /ai/agent</code> consulta con datos reales','<code>POST /prescriptions</code> recibe y valida recetas digitales','<code>POST /contracts/events</code> registra en cadena','<code>POST /nexusalud/orders</code> pedidos de la app'])}
+ ${c('Base de datos',['products, lots, branch_stock','sales, sale_items, payments','controlled_log (libro de control)','purchase_orders, suppliers, transfers','users, roles, audit_log (todo cambio queda registrado)'])}</div>
+ <div class="g g2"><div class="card"><h3>Reglas del negocio</h3><div class="ln">Se vende siempre el lote que vence primero y nunca un lote vencido.</div><div class="ln">Un medicamento controlado no se dispensa sin receta retenida y paciente.</div><div class="ln">Los productos de cadena de frío se marcan y se controlan aparte.</div><div class="ln">El pedido sugerido se calcula con el mínimo de cada sucursal.</div></div>
+ <div class="card"><h3>Integraciones previstas</h3><div class="ln">Facturación electrónica del SIN</div><div class="ln">Reportes y libros para la autoridad sanitaria (AGEMED)</div><div class="ln">Pagos QR y tarjeta</div><div class="ln">WhatsApp para pedidos y recordatorios</div><div class="ln">Contabilidad y proveedores</div></div></div>
+ <small>Los datos de este mockup se guardan en este navegador (almacenamiento local). Un sistema real los guardaría en el servidor.</small>`}
+};
+function invRows(){const x=iq.toLowerCase(),r=[];S.prods.forEach(p=>p.lots.forEach((l,k)=>{const d=dleft(l);
+ if(x&&!(p.name+p.ai+p.lab+l.n).toLowerCase().includes(x))return;if(lb&&p.lab!==lb)return;
+ if(fl==='soon'&&!(d>=0&&d<=90))return;if(fl==='exp'&&d>=0)return;if(fl==='low'&&!low(p))return;
+ r.push(`<tr><td><b>${esc(p.name)}</b>${tags(p)}<br><small>${esc(p.ai)}</small></td><td>${esc(p.lab)}</td><td>${esc(l.n)}</td><td>${bdg(l)}</td><td>${l.s[B]}${low(p)?' <span class="b d">Bajo</span>':''}</td><td>${money(p.price)}</td><td><button class="s" onclick="editItem(${p.id},${k})">Editar</button></td></tr>`)}));
+ return r.join('')||'<tr><td colspan="7"><small>Ningún lote coincide con el filtro.</small></td></tr>'}
+function saveProd(){const g=i=>$('#n'+i).value.trim(),p=+g(4),n=+g(8);
+ if(!g(1)||!g(6)||!g(7)||!(p>0)||!(n>0))return toast('Completa nombre, precio, lote, vencimiento y cantidad');
+ const s=[0,0,0];s[B]=n;S.prods.push({id:Math.max(...S.prods.map(x=>x.id))+1,name:g(1),ai:g(2)||'Sin dato',lab:g(3)||'Sin dato',price:p,min:+g(5)||0,ctrl:$('#n9').checked,cold:$('#n10').checked,lots:[{n:g(6),e:g(7),s}]});
+ save();nf=false;render();toast('Producto guardado')}
+const edForm=()=>{const p=pr(ed.p),l=p.lots[ed.k];return `<div class="card" id="ef"><h3>Editar ${esc(p.name)}, lote ${esc(l.n)}</h3><div class="fm"><label>Nombre y presentación<input id="e1" value="${esc(p.name)}"></label><label>Principio activo<input id="e2" value="${esc(p.ai)}"></label><label>Laboratorio o importadora<input id="e3" list="labs" value="${esc(p.lab)}"></label><label>Precio (Bs)<input id="e4" type="number" min="0" step="0.5" value="${p.price}"></label><label>Stock mínimo<input id="e5" type="number" min="0" value="${p.min}"></label><label>N° de lote<input id="e6" value="${esc(l.n)}"></label><label>Vencimiento<input id="e7" type="date" value="${l.e}"></label>${BR.map((b,i)=>`<label>Stock en ${esc(b)}<input id="es${i}" type="number" min="0" value="${l.s[i]}"></label>`).join('')}</div><datalist id="labs">${[...new Set(S.prods.map(x=>x.lab))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div class="row"><label style="flex-direction:row;gap:6px"><input id="e8" type="checkbox" ${p.ctrl?'checked':''}> Medicamento controlado</label><label style="flex-direction:row;gap:6px"><input id="e9" type="checkbox" ${p.cold?'checked':''}> Cadena de frío</label><button class="p" onclick="saveEdit()">Guardar cambios</button><button class="s" onclick="ed=null;render()">Cancelar</button></div><small>Nombre, laboratorio, precio y mínimo se aplican a todos los lotes del producto. Lote, vencimiento y stock son solo de este lote.</small></div>`};
+function editItem(pid,k){ed={p:pid,k};nf=false;render();$('#ef').scrollIntoView()}
+function saveEdit(){const g=i=>$('#e'+i).value.trim(),p=pr(ed.p),l=p.lots[ed.k],pc=+g(4);
+ if(!g(1)||!g(6)||!g(7)||!(pc>0))return toast('Completa nombre, precio, lote y vencimiento');
+ const st=BR.map((b,i)=>+$('#es'+i).value);if(st.some(v=>!(v>=0)))return toast('El stock no puede ser negativo');
+ Object.assign(p,{name:g(1),ai:g(2)||'Sin dato',lab:g(3)||'Sin dato',price:pc,min:+g(5)||0,ctrl:$('#e8').checked,cold:$('#e9').checked});
+ l.n=g(6);l.e=g(7);st.forEach((v,i)=>l.s[i]=v);save();ed=null;render();toast('Cambios guardados')}
+const PV=[
+['Droguería INTI','Laboratorio','La Paz'],['Laboratorios COFAR','Laboratorio','La Paz'],['Laboratorios Vita','Laboratorio','La Paz'],['Laboratorios LAFAR','Laboratorio','La Paz'],['Laboratorios Delta','Laboratorio','La Paz'],['Crespal Laboratories','Laboratorio','La Paz'],['Laboratorios Amorca','Laboratorio','La Paz'],['Laboratorio Minerva','Laboratorio','La Paz'],['Hahnemann Laboratory','Laboratorio','La Paz'],['Esfasa, Andreu Bolivia','Laboratorio','La Paz'],['Grupo Alcos','Laboratorio','La Paz'],['Naturalcos','Laboratorio','La Paz'],
+['Laboratorios Malena','Laboratorio','Cochabamba'],['Laboratorios Bonafix','Laboratorio','Cochabamba'],['Laboratorios IFARBO','Laboratorio','Cochabamba'],['Industrias Torrico Antelo (ITA)','Laboratorio','Cochabamba'],['Industria Sigma Corp','Laboratorio','Cochabamba'],
+['Laboratorios IFA','Laboratorio','Santa Cruz'],['Laboratorios ABD','Laboratorio','Santa Cruz'],['Terbol','Laboratorio','Santa Cruz'],['Laboratorio Scanferla','Laboratorio','Santa Cruz'],['Laboratorio Telchi Litel','Laboratorio','Santa Cruz'],['MediPiel, laboratorio magistral','Laboratorio','Santa Cruz'],['Solquifar','Laboratorio','Santa Cruz'],['Pharmatech Boliviana','Laboratorio','Santa Cruz'],
+['Laboratorios Bagó','Filial de multinacional','La Paz'],['Grupo Biotoscana','Filial de multinacional','La Paz'],['Bayer Boliviana','Filial de multinacional','Santa Cruz'],['Roche Bolivia','Filial de multinacional','Santa Cruz'],['Eurofarma Bolivia','Filial de multinacional','Santa Cruz'],['Megalabs','Filial de multinacional','Santa Cruz'],['Saval Pharmaceuticals','Filial de multinacional','Santa Cruz'],
+['IMFAR','Importadora o distribuidora','Cochabamba (Sucursal 3) y Santa Cruz',{razon:'IMFAR SRL, importadora farmacéutica',nit:'1014653025',dir:'Calle Francisco Pizarro Nro. 1043, zona Cala Cala, entre Tadeo Haenke e Idelfonso Murguía, Cochabamba',tel:'4285350'}],['LCFarma','Importadora o distribuidora','Varias ciudades'],['Corimex','Importadora o distribuidora','La Paz'],['El Boticario Tech','Importadora o distribuidora','La Paz'],['Farmedical','Importadora o distribuidora','La Paz'],['Bio Quest Systems (BQS)','Importadora o distribuidora','Santa Cruz'],['Abbott Diabetes Care (GEDESA)','Importadora o distribuidora','Cochabamba']];
+const TP=['Laboratorio','Filial de multinacional','Importadora o distribuidora'];
+const PVN=[['SAE (South American Express)','Importadora o distribuidora','La Paz'],['Promedical','Importadora o distribuidora','Santa Cruz'],['Nipro Medical Corporation','Importadora o distribuidora','La Paz'],['San Fernando','Importadora o distribuidora','Cochabamba']];
+const PVX={
+'Droguería INTI':{c:'La Paz y Cochabamba (Sucursal 10)',razon:'DROGUERIA INTI S.A.',nit:'1020521023',dir:'Casa matriz: Calle Lucas Jaimes 1959, Miraflores, Casilla 1421, La Paz. Sucursal 10 Cochabamba: Av. Ecológica 2, zona Putucu',tel:'(591-2) 2176600 / 2220200; Cochabamba 4172000',mail:'drogueria@inti.com.bo'},
+'Laboratorios COFAR':{c:'La Paz y Cochabamba (Quillacollo)',razon:'LABORATORIOS COFAR S.A.',nit:'1020603028',dir:'Sucursal Quillacollo: Calle 14 de Septiembre S/N, zona Morro, Iquircollo, Cochabamba',tel:'4391399'},
+'Laboratorios Bagó':{c:'La Paz y Cochabamba (Sucursal 1)',razon:'LABORATORIOS BAGÓ DE BOLIVIA S.A.',nit:'1020503020',dir:'Oficina central: Av. Costanera N° 1000, esq. calle 9 de Calacoto, Edif. Costanera 1000 piso 4, La Paz. Sucursal 1 Cochabamba: Calle Manuel Carrasco No. 1538, Zona Norte',tel:'2770110 (La Paz); 4474405 / 4474406 / 77914404 (Cochabamba)',mail:'cochabamba@bago.com.bo'},
+'Laboratorios IFA':{c:'Santa Cruz',razon:'LABORATORIOS IFA S.A.',nit:'1028625022',dir:'Casa matriz: Calle Achachairu Nro. 19, Barrio Fleig, Santa Cruz',tel:'3431555'},
+'Laboratorios Delta':{c:'La Paz y Cochabamba (Sucursal 3)',razon:'LABORATORIOS DELTA S.A.',nit:'1005321025',dir:'Casa matriz: Calle Presbítero Medina, Pasaje Tal Tal Nro. 2, Sopocachi, La Paz. Sucursal 3 Cochabamba: Calle Tarija Nro. 1408, Zona Central',tel:'2411516 / 69829357 (La Paz); 4141932 / 67405928 (Cochabamba)'},
+'Laboratorios ABD':{c:'Santa Cruz y Cochabamba (almacén)',razon:'LABORATORIO ABD',dir:'Almacén Cochabamba (AL-VEN-ABD-CB1). Dirección y NIT no figuran en la nota de remisión'},
+'Terbol':{c:'Cochabamba (Sucursal 14)',razon:'TERAPÉUTICA BOLIVIANA S.A. (TERBOL S.A.)',nit:'1028129026',dir:'Sucursal 14 Cochabamba: zona Mesadilla El Rosal y Av. Villazón Nro. 207, Arocagua',tel:'69430212'},
+'Megalabs':{c:'Santa Cruz y Cochabamba (Sucursal 15)',razon:'MEGALABS BOLIVIA S.R.L.',nit:'1028301022',dir:'Sucursal 15 Cochabamba: El Rosal y Av. Villazón Nro. 207, Arocagua Mesadilla',tel:'4231280'},
+'Industrias Torrico Antelo (ITA)':{c:'Cochabamba (Sucursal 1)',razon:'INDUSTRIAS TORRICO ANTELO S.R.L.',nit:'1021693027',dir:'Sucursal 1 Cochabamba: Calle Pasteur Nro. 147',tel:'4254200'},
+'Farmedical':{c:'La Paz y Cochabamba (Sucursal 2)',razon:'FARMEDICAL SRL',nit:'1001285025',dir:'Casa matriz: Av. Hernando Siles No. 6007, esq. Calle 14 de Obrajes, La Paz. Sucursal 2 Cochabamba: Av. Heroínas Nro. 177, Edif. Santiago, piso 3, Depto. 3A, Zona Central',tel:'2782349 (La Paz); 4581190 (Cochabamba)'},
+'SAE (South American Express)':{c:'La Paz y Cochabamba (Sucursal 13)',razon:'SOUTH AMERICAN EXPRESS S.A. (SAE S.A.)',nit:'1020111021',dir:'Casa matriz: Calle Víctor Sanjinés No. 2608, Casilla 13013, La Paz. Sucursal 13 Cochabamba: Calle Bilbao Rioja No. 85, zona Tiquipaya',tel:'(591-2) 2410676 (La Paz); (591-4) 4294741 / 4294742 (Cochabamba)',mail:'saepc@saebolivia.com'},
+'Promedical':{c:'Santa Cruz y Cochabamba (Sucursal 6)',razon:'PROMEDICAL S.A., importaciones y representaciones',nit:'1015469022',dir:'Oficina central: Av. 5to Anillo S/N entre Radial 27 y Av. Juan Pablo II, UV 64, Santa Cruz. Sucursal 6 Cochabamba: Pasaje James Orston N° 10, zona Villa Busch Norte',tel:'(591-3) 3459359 / 3432465 (Santa Cruz); (591-4) 4240004 / 4241884 (Cochabamba)',mail:'info@promedical.com.bo'},
+'Nipro Medical Corporation':{c:'La Paz',razon:'NIPRO MEDICAL CORPORATION, sucursal Bolivia',nit:'182970022',dir:'Casa matriz: Calle 17, Edif. Portales No. 950, esq. Sánchez Bustamante, Calacoto, La Paz',tel:'(591) 22971589',mail:'CobranzaBolivia@nipromed.com'},
+'San Fernando':{c:'Cochabamba (Sucursal 3)',razon:'SAN FERNANDO S.R.L.',nit:'1015117024',dir:'Sucursal 3 Cochabamba: calle Bernardo Monteagudo S/N, Edif. Aquarela, PB, Depto. A01, zona Tupuraya',tel:'342-4941'}};
+const allPv=()=>PV.concat(PVN,S.provs||[]).map(x=>{const d=PVX[x[0]];return d?[x[0],x[1],d.c||x[2],d]:x});
+
+const provOpts=()=>TP.map(t=>`<optgroup label="${t}">${allPv().filter(x=>x[1]===t).map(x=>`<option value="${esc(x[0])}">${esc(x[0])}, ${esc(x[2])}</option>`).join('')}</optgroup>`).join('');
+const pvRows=()=>{const q=pq.toLowerCase();return allPv().map((x,i)=>[x,i]).filter(([x])=>(!q||(x[0]+x[2]).toLowerCase().includes(q))&&(!pt||x[1]===pt)).map(([x,i])=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${x[3]?`<small>${esc(x[3].razon||'')}${x[3].nit?'<br>NIT '+esc(x[3].nit):''}${x[3].dir?'<br>'+esc(x[3].dir):''}${x[3].tel?'<br>Tel. '+esc(x[3].tel):''}${x[3].mail?'<br>'+esc(x[3].mail):''}</small>`:''}</td><td><button class="s" onclick="pick(${i})">Pedir</button></td></tr>`).join('')||'<tr><td colspan="5"><small>Sin resultados.</small></td></tr>'};
+function pick(i){const n=allPv()[i][0];$('#pv').value=n;$('#pv').scrollIntoView({block:'center'});toast('Proveedor seleccionado: '+n)}
+function addPv(){const n=$('#a1').value.trim();if(!n)return toast('Escribe el nombre del proveedor');if(allPv().some(x=>x[0].toLowerCase()===n.toLowerCase()))return toast('Ese proveedor ya está en el directorio');const dt={nit:$('#a4').value.trim(),tel:$('#a5').value.trim(),dir:$('#a6').value.trim()},row=[n,$('#a2').value,$('#a3').value.trim()||'Por completar'];if(dt.nit||dt.tel||dt.dir)row.push(dt);S.provs.push(row);save();render();toast('Proveedor agregado')}
+function genOrder(){const sg=S.prods.filter(p=>sell(p,B)<p.min*1.5).map(p=>({name:p.name,n:Math.ceil(p.min*3-sell(p,B))}));
+ S.orders.unshift({id:S.orders.length+1,date:T,br:B,prov:$('#pv').value,items:sg});save();render();toast('Orden de compra generada')}
+function doTr(){const p=pr($('#tp').value),f=+$('#tf').value,t=+$('#tt').value;let n=+$('#tq').value;
+ if(f===t)return toast('Origen y destino deben ser distintos');if(!(n>0)||n>tot(p,f))return toast('Cantidad inválida: el origen tiene '+tot(p,f));
+ const q0=n;for(const l of [...p.lots].sort((a,b)=>a.e<b.e?-1:1)){if(!n)break;const x=Math.min(n,l.s[f]);l.s[f]-=x;l.s[t]+=x;n-=x}
+ S.tr.unshift({date:T,name:p.name,q:q0,f,t});save();render();toast('Traspaso registrado')}
+
+/* ---------- smart contract y submódulos ---------- */
+titles.sc='Smart Contract';
+const hsh=x=>{let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16).padStart(8,'0')},h64=x=>hsh(x)+hsh([...x].reverse().join(''));
+const Z='0'.repeat(16);
+function chainAdd(type,data){const prev=S.chain.length?S.chain[0].h:Z,t=new Date().toISOString().slice(0,19).replace('T',' ');const b={n:S.chain.length+1,t,type,data,prev};b.h=h64(prev+t+type+data);S.chain.unshift(b);save()}
+function verify(){const c=S.chain;for(let i=c.length-1;i>=0;i--){const b=c[i],pv=i===c.length-1?Z:c[i+1].h;if(b.prev!==pv||b.h!==h64(b.prev+b.t+b.type+b.data))return toast('Alteración detectada en el bloque '+b.n)}toast('Cadena íntegra: '+c.length+' bloques verificados')}
+function take(p,n){const u=[];for(const l of fefo(p,B)){if(!n)break;const t=Math.min(n,l.s[B]);l.s[B]-=t;n-=t;u.push(l.n)}return u.join('/')}
+const mkSale=(lines,total,pay)=>{const v={id:S.sales.length+1,date:T,br:B,lines,total,pay,doc:'Nota de venta'};S.sales.unshift(v);return v};
+const qtxt=l=>`${l.q} x ${esc(pr(l.id).name)}`;
+views.sc=()=>`<div class="row">${[['ledger','Registro en cadena'],['chat','Agente IA de atención al cliente'],['rx','Recepción de recetas digitales'],['nx','NEXUSALUD']].map(([k,t])=>`<button class="${sm===k?'p':'s'}" onclick="sm='${k}';render()">${t}</button>`).join('')}</div>`+subs[sm]();
+const subs={
+ledger(){const R=[['Receta de un solo uso','Una receta digital solo puede dispensarse una vez; el contrato bloquea la repetición.'],['Controlado con receta validada y vigente','No se dispensa si la receta no fue validada o ya venció.'],['Pago retenido en pedidos NEXUSALUD','El pago queda retenido al confirmar y se libera al entregar el pedido.'],['Trazabilidad por lote','Cada dispensación deja registrado el lote entregado.']];
+ return `<div class="g g2"><div class="card"><h3>Contratos activos</h3>${R.map(([a,b])=>`<div class="ln"><span><b>${a}</b><br><small>${b}</small></span><span class="b">Activo</span></div>`).join('')}</div><div class="card"><h3>Integridad del registro</h3><p>${S.chain.length} bloques registrados. Cada bloque guarda el código del anterior: si alguien modifica un registro, la verificación lo detecta.</p><div class="row" style="margin:10px 0"><button class="p" onclick="verify()">Verificar cadena</button></div><small>Simulación en este navegador. Un sistema real usaría una red blockchain y firmas digitales.</small></div></div>
+ <div class="card tw"><h3>Registro de eventos</h3><table><thead><tr><th>N°</th><th>Fecha</th><th>Evento</th><th>Detalle</th><th>Código</th></tr></thead><tbody>${S.chain.map(b=>`<tr><td>${b.n}</td><td>${b.t}</td><td>${esc(b.type)}</td><td>${esc(b.data)}</td><td><code>${b.h.slice(0,10)}</code></td></tr>`).join('')||'<tr><td colspan="5"><small>Aún no hay eventos. Valida o dispensa una receta, o confirma un pedido de NEXUSALUD.</small></td></tr>'}</tbody></table></div>`},
+chat(){return `<div class="card"><h3>Atención al cliente por chat</h3><small>Simulación de una conversación de WhatsApp. El agente responde con el inventario real y siempre deriva los controlados a receta.</small><div id="cc" style="height:260px;overflow:auto;margin:10px 0;padding:8px;background:#F4F8F9;border-radius:6px">${chatHtml()}</div><div class="row"><input id="ci" style="flex:1;min-width:200px" placeholder="Escribe como cliente, por ejemplo: ¿Tienen ibuprofeno?" onkeydown="if(event.key==='Enter')custAsk()"><button class="p" onclick="custAsk()">Enviar</button><button class="s" onclick="S.chat=[];save();render()">Limpiar</button></div><div class="row">${['Hola','¿Tienen ibuprofeno?','Quiero pedir amoxicilina','¿Venden clonazepam?','Quiero enviar mi receta'].map(t=>`<button class="chip" onclick="custAsk('${t}')">${t}</button>`).join('')}</div></div>`},
+rx(){const o=S.prods.map(p=>`<option value="${p.id}">${esc(p.name)}${p.ctrl?' (controlado)':''}</option>`).join('');
+ return `<div class="card"><h3>Recibir receta digital</h3><div class="fm"><label>N° de receta<input id="r1" value="RD-${String(S.rx.length+1).padStart(4,'0')}"></label><label>Paciente<input id="r2"></label><label>Médico<input id="r3"></label><label>Matrícula<input id="r4"></label><label>Canal<select id="r5"><option>App NEXUSALUD</option><option>WhatsApp</option><option>Correo</option><option>QR del consultorio</option></select></label><label>Vigente hasta<input id="r6" type="date" value="${day(30)}"></label></div><div class="row"><select id="r7">${o}</select><input id="r8" type="number" min="1" value="1" style="width:80px"><button class="s" onclick="rLine()">Agregar medicamento</button></div><div id="rl" style="margin-bottom:10px">${rlHtml()}</div><div class="row"><button class="p" onclick="rRecv()">Recibir receta</button><button class="s" onclick="aiToggle()">Agente IA</button></div><div id="aip"></div></div>
+ <div class="card tw"><h3>Recetas recibidas</h3><table><thead><tr><th>Receta</th><th>Paciente y médico</th><th>Medicamentos</th><th>Vigencia</th><th>Estado</th><th></th></tr></thead><tbody>${S.rx.slice().reverse().map(r=>{const c=r.lines.some(l=>pr(l.id).ctrl),b={Recibida:'w',Validada:'',Dispensada:'c',Rechazada:'d'}[r.st];
+ return `<tr><td><b>${esc(r.num)}</b><br><small>${esc(r.canal)}</small></td><td>${esc(r.pac)}<br><small>${esc(r.med)}, ${esc(r.mat)}</small></td><td>${r.lines.map(qtxt).join('<br>')}${c?'<br><span class="b c">Controlado</span>':''}</td><td>${r.vig<T?'<span class="b d">Vencida</span>':r.vig}</td><td><span class="b ${b}">${r.st}</span></td><td>${r.st==='Recibida'?`<button class="s" onclick="rVal(${r.id})">Validar</button> <button class="s" onclick="rRej(${r.id})">Rechazar</button>`:r.st==='Validada'?`<button class="p" onclick="rDisp(${r.id})">Dispensar</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6"><small>Sin recetas.</small></td></tr>'}</tbody></table></div>`},
+nx(){const tt=a=>a.items.reduce((x,i)=>x+pr(i.id).price*i.q,0),n=k=>S.apps.filter(a=>a.st===k).length,act={Solicitada:'Cotizar',Cotizada:'Confirmar pedido',Confirmada:'Entregar'};
+ return `<div class="g g4" style="margin-bottom:14px"><div class="k w"><b>${n('Solicitada')}</b><span>Por cotizar</span></div><div class="k"><b>${n('Cotizada')}</b><span>Cotizadas, esperando al paciente</span></div><div class="k c"><b>${n('Confirmada')}</b><span>Confirmadas, con pago retenido</span></div><div class="k"><b>${n('Entregada')}</b><span>Entregadas</span></div></div>
+ <div class="card tw"><h3>Solicitudes de NEXUSALUD y del agente de chat</h3><small>La app envía cotizaciones de receta y pedidos con recojo o envío, pagados con QR, tarjeta o USDT. El ERP responde con precio y disponibilidad.</small><table style="margin-top:8px"><thead><tr><th>N°</th><th>Paciente</th><th>Pedido</th><th>Entrega y pago</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody>${S.apps.slice().reverse().map(a=>`<tr><td>NX-${String(a.id).padStart(4,'0')}<br><small>${esc(a.canal)}</small></td><td>${esc(a.pac)}<br><small>${esc(a.tipo)}</small></td><td>${a.items.map(qtxt).join('<br>')}</td><td>${esc(a.ent)}<br><small>${esc(a.pago)}</small></td><td>${money(tt(a))}</td><td><span class="b ${a.st==='Confirmada'?'c':a.st==='Entregada'?'':'w'}">${a.st}${a.st==='Confirmada'?', pago retenido':''}</span></td><td>${act[a.st]?`<button class="p" onclick="apAct(${a.id})">${act[a.st]}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7"><small>Sin solicitudes.</small></td></tr>'}</tbody></table></div>`}
+};
+const chatHtml=()=>S.chat.map(m=>`<div style="display:flex;justify-content:${m.w==='c'?'flex-end':'flex-start'};margin:4px 0"><span style="max-width:80%;padding:6px 10px;border-radius:8px;${m.w==='c'?'background:var(--teal2)':'background:#fff;border:1px solid var(--line)'}">${esc(m.t)}</span></div>`).join('')||'<small>Escribe un mensaje para empezar la conversación.</small>';
+function custAsk(t){const i=$('#ci');t=(t||i.value).trim();if(!t)return;i.value='';const x=t.toLowerCase();let a;
+ const p=hitP(x);
+ if(p){const e=S.prods.filter(y=>!/^(Por completar|Sin dato)$/.test(p.ai)&&y.ai===p.ai&&y.id!==p.id),w=BR.filter((b,k)=>sell(p,k));
+  if(p.ctrl)a=`${p.name} es un medicamento controlado: solo se entrega con receta médica retenida. Puede enviarnos su receta digital por este chat o desde la app NEXUSALUD y la validamos.`;
+  else if(/reserv|pedir|pedido|quiero|comprar/.test(x)){if(!w.length)a=`Por ahora no tenemos ${p.name} disponible. Un asistente le avisará cuando llegue.`;else{S.apps.push({id:Math.max(0,...S.apps.map(v=>v.id))+1,pac:'Cliente del chat',canal:'Chat con agente',tipo:'Pedido',ent:'Recojo en farmacia',pago:'Por definir',items:[{id:p.id,q:1}],st:'Solicitada'});a=`Listo, registré su pedido de ${p.name}. Un asistente le confirmará el precio final y el recojo.`}}
+  else a=`${p.name}: ${money(p.price)}. ${w.length?'Disponible en '+w.join(' y ')+'.':'Sin stock por ahora.'}${e.length?' Con el mismo principio activo también tenemos: '+e.map(y=>y.name+' ('+money(y.price)+')').join(', ')+'.':''} Si desea apartarlo, escriba "quiero pedir ${p.name.split(' ')[0].toLowerCase()}".`}
+ else if(/receta/.test(x))a='Puede enviar la foto o el archivo de su receta por este chat o desde la app NEXUSALUD. La recibimos, la validamos y le avisamos cuando esté lista.';
+ else if(/hola|buen/.test(x))a='Hola, soy el asistente de SATISFARMA. Puedo consultar disponibilidad y precios, tomar su pedido o recibir su receta.';
+ else a='No tengo ese dato en el sistema. Lo derivo a un asistente humano de SATISFARMA para que le responda.';
+ S.chat.push({w:'c',t},{w:'a',t:a});save();$('#cc').innerHTML=chatHtml();$('#cc').scrollTop=1e9}
+const rlHtml=()=>rd.length?rd.map((l,k)=>`<div class="ln"><span>${qtxt(l)}</span><button class="s" onclick="rd.splice(${k},1);$('#rl').innerHTML=rlHtml()">Quitar</button></div>`).join(''):'<small>Agrega al menos un medicamento de la receta.</small>';
+function rLine(){const id=+$('#r7').value,q=+$('#r8').value;if(!(q>0))return toast('Cantidad inválida');const l=rd.find(x=>x.id===id);l?l.q+=q:rd.push({id,q});$('#rl').innerHTML=rlHtml()}
+function rRecv(){const g=i=>$('#r'+i).value.trim();
+ if(!g(1)||!g(2)||!g(3)||!rd.length)return toast('Completa receta, paciente, médico y al menos un medicamento');
+ if(S.rx.some(r=>r.num===g(1)))return toast('Ese N° de receta ya existe: la receta digital es de un solo uso');
+ S.rx.push({id:Math.max(0,...S.rx.map(r=>r.id))+1,num:g(1),pac:g(2),med:g(3),mat:g(4),canal:$('#r5').value,vig:$('#r6').value||day(30),lines:rd,st:'Recibida',date:T});rd=[];save();render();toast('Receta recibida')}
+const rGet=id=>S.rx.find(r=>r.id===id);
+function rVal(id){const r=rGet(id);r.st='Validada';chainAdd('Receta validada',`${r.num}, ${r.med} (${r.mat||'sin matrícula'})`);save();render();toast('Receta validada y registrada en cadena')}
+function rRej(id){rGet(id).st='Rechazada';save();render()}
+function rDisp(id){const r=rGet(id);
+ if(r.st!=='Validada')return toast('El contrato exige receta validada');
+ if(r.vig<T)return toast('Receta vencida: el contrato bloquea la dispensación');
+ for(const l of r.lines){const p=pr(l.id);if(sell(p,B)<l.q)return toast('Sin stock suficiente de '+p.name+' en '+BR[B])}
+ const lines=r.lines.map(l=>{const p=pr(l.id),lotes=take(p,l.q);if(p.ctrl)S.ctrl.unshift({date:T,br:B,name:p.name,q:l.q,rx:r.num,pac:r.pac,lotes});return{name:p.name,q:l.q,price:p.price,lotes}});
+ const v=mkSale(lines,lines.reduce((a,l)=>a+l.q*l.price,0),'Por receta digital');r.st='Dispensada';
+ chainAdd('Receta dispensada',`${r.num}, lotes ${lines.map(l=>l.lotes).join(' ')}, ${BR[B]}`);save();render();nota(v)}
+const CIU=['La Paz','El Alto','Santa Cruz','Cochabamba','Sucre','Oruro','Potosí','Tarija','Trinidad','Cobija'];
+const ESP=['Medicina general','Medicina interna','Pediatría','Ginecología y obstetricia','Cardiología','Traumatología','Dermatología','Gastroenterología','Neumología','Endocrinología','Neurología','Psiquiatría','Oftalmología','Otorrinolaringología','Urología'];
+const NOM=['Ernesto','Karen','Marcelo','Patricia','Rodrigo','Verónica','Gustavo','Silvia','Fernando','Carla','Álvaro','Daniela','Ramiro','Lorena','Hugo','Mariela'],APE=['Salazar','Ortuño','Mamani','Vargas','Quiroga','Rojas','Terrazas','Flores','Camacho','Aguilar','Zeballos','Montaño','Arce','Villarroel','Condori','Peñaranda'];
+const FEM=['Karen','Patricia','Verónica','Silvia','Carla','Daniela','Lorena','Mariela'],ag={c:'Cochabamba',e:'Medicina general'};
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function docsOf(c,e){const out=[];for(let i=0;out.length<4&&i<12;i++){const h=parseInt(hsh(c+e+i),16),n=NOM[h%16],f=FEM.includes(n),nm=(f?'Dra. ':'Dr. ')+n+' '+APE[(h>>>4)%16]+' '+APE[(h>>>8)%16];if(!out.some(d=>d.n===nm))out.push({n:nm,m:'M-'+String(1000+h%9000)})}return out}
+const aiSug=()=>{const m=[[/losart|enalap|captopril|amlod|atenolol|metoprolol|nifedip|valsart/,'Cardiología'],[/metformina|glibenclam|insulina/,'Endocrinología'],[/clonazepam|diazepam|sertralina|pregabalina/,'Psiquiatría o Neurología'],[/salbutamol|montelukast/,'Neumología'],[/omeprazol|pantoprazol|lansoprazol|esomeprazol/,'Gastroenterología']],r=new Set();rd.forEach(l=>{const a=norm(pr(l.id).ai);m.forEach(([re,e])=>{if(re.test(a))r.add(e)})});return[...r].join(', ')};
+const aiRows=()=>`<div class="tw"><table><thead><tr><th>Médico</th><th>Especialidad</th><th>Ciudad</th><th>Matrícula</th><th></th></tr></thead><tbody>${docsOf(ag.c,ag.e).map((d,i)=>`<tr><td><b>${d.n}</b></td><td>${ag.e}</td><td>${ag.c}</td><td>${d.m}</td><td><button class="p" onclick="useDoc(${i})">Usar en la receta</button></td></tr>`).join('')}</tbody></table></div>`;
+const aiHtml=()=>{const g=aiSug();return `<div class="card" style="background:#F1F8F7;margin:12px 0 0"><h3>Agente IA: buscar médico</h3><div class="row"><input id="aq" style="flex:1;min-width:220px" placeholder="Ejemplo: cardiólogo en Cochabamba" onkeydown="if(event.key==='Enter')aiAsk()"><button class="s" onclick="aiAsk()">Consultar</button></div><div class="fm"><label>Ciudad<select onchange="ag.c=this.value;$('#al').innerHTML=aiRows()">${CIU.map(c=>`<option ${c===ag.c?'selected':''}>${c}</option>`).join('')}</select></label><label>Especialidad<select onchange="ag.e=this.value;$('#al').innerHTML=aiRows()">${ESP.map(e=>`<option ${e===ag.e?'selected':''}>${e}</option>`).join('')}</select></label></div>${g?`<p style="margin-bottom:8px"><small>Sugerencia del agente según los medicamentos de la receta: ${g}.</small></p>`:''}<div id="al">${aiRows()}</div><small>Médicos de ejemplo para la demostración. Al elegir uno se completan el médico y la matrícula de la receta.</small></div>`};
+function aiToggle(){const e=$('#aip');if(e.innerHTML){e.innerHTML='';return}const g=aiSug().split(', ')[0].split(' o ')[0];if(g&&ESP.includes(g))ag.e=g;e.innerHTML=aiHtml()}
+function aiAsk(){const x=norm($('#aq').value),c=CIU.find(c=>x.includes(norm(c))),e=[['general','Medicina general'],['interna','Medicina interna'],['pediatr','Pediatría'],['ginec','Ginecología y obstetricia'],['obstet','Ginecología y obstetricia'],['cardio','Cardiología'],['trauma','Traumatología'],['derma','Dermatología'],['gastro','Gastroenterología'],['neumo','Neumología'],['endocr','Endocrinología'],['neuro','Neurología'],['psiqu','Psiquiatría'],['oftalm','Oftalmología'],['otorrin','Otorrinolaringología'],['urolog','Urología']].find(([k])=>x.includes(k));
+ if(!c&&!e)return toast('No identifiqué ciudad ni especialidad. Elígelas en los selectores');if(c)ag.c=c;if(e)ag.e=e[1];const v=$('#aq').value;$('#aip').innerHTML=aiHtml();$('#aq').value=v}
+function useDoc(i){const d=docsOf(ag.c,ag.e)[i];$('#r3').value=d.n;$('#r4').value=d.m;toast('Médico agregado a la receta: '+d.n)}
+function apAct(id){const a=S.apps.find(v=>v.id===id),tot=a.items.reduce((x,i)=>x+pr(i.id).price*i.q,0),no='NX-'+String(a.id).padStart(4,'0');
+ if(a.st==='Solicitada')a.st='Cotizada';
+ else if(a.st==='Cotizada'){a.st='Confirmada';chainAdd('Pedido confirmado, pago retenido',`${no}, ${money(tot)}, ${a.pago}`)}
+ else if(a.st==='Confirmada'){for(const i of a.items){const p=pr(i.id);if(sell(p,B)<i.q)return toast('Sin stock suficiente de '+p.name+' en '+BR[B])}
+  const lines=a.items.map(i=>{const p=pr(i.id);return{name:p.name,q:i.q,price:p.price,lotes:take(p,i.q)}});
+  const v=mkSale(lines,tot,'NEXUSALUD, '+a.pago);a.st='Entregada';chainAdd('Pago liberado al entregar',`${no}, ${money(tot)}, ${a.pago}`);save();render();return nota(v)}
+ save();render();toast('Estado actualizado: '+a.st)}
+
+/* ---------- agente IA ---------- */
+function ask(t){t=(t||$('#ai').value).trim();if(!t)return;$('#ai').value='';const x=t.toLowerCase(),o=$('#ao');let h;
+ const hit=hitP(x);
+ if(hit){const unk=/^(Por completar|Sin dato)$/.test(hit.ai),eq=S.prods.filter(p=>p===hit||(!unk&&p.ai===hit.ai));const nx=fefo(hit,B)[0];
+  h=`<b>${esc(unk?hit.name:hit.ai)}</b> en ${esc(BR[B])}: ${eq.map(p=>`<br>${esc(p.name)}, ${sell(p,B)} vendibles de ${tot(p,B)}, ${money(p.price)}`).join('')}<br>Total en la red: ${BR.map((b,i)=>b+' '+eq.reduce((a,p)=>a+tot(p,i),0)).join(', ')}.${nx?` Próximo lote a vender: ${nx.n}${nx.e?', vence '+nx.e:', sin fecha de vencimiento cargada'}.`:''}${eq.length>1?' Las presentaciones listadas comparten principio activo y sirven como equivalentes.':''}`}
+ else if(/venc/.test(x)){const e=expiring();h=e.length?`En ${esc(BR[B])} hay ${e.length} lotes vencidos o por vencer:<ul>${e.map(({p,l})=>`<li>${esc(p.name)}, lote ${l.n}, ${l.s[B]} u., ${dleft(l)<0?'vencido':'vence en '+dleft(l)+' días'}</li>`).join('')}</ul>`:'No hay lotes por vencer en los próximos 90 días.'}
+ else if(/repon|bajo|falt|stock/.test(x)){const l=S.prods.filter(low);h=l.length?`Bajo el mínimo en ${esc(BR[B])}:<ul>${l.map(p=>`<li>${esc(p.name)}, ${sell(p,B)} de ${p.min}</li>`).join('')}</ul>Puedes generar la orden en Compras.`:'Todo está sobre el mínimo.'}
+ else if(/control/.test(x)){const c=S.ctrl.filter(c=>c.date===T&&c.br===B);h=c.length?`Hoy se dispensaron ${c.length} controlados: ${c.map(c=>c.q+' x '+esc(c.name)+' (receta '+esc(c.rx)+')').join('; ')}.`:'Hoy no se dispensó ningún controlado en esta sucursal.'}
+ else if(/venta|vend/.test(x)){const s=todaySales();h=`Hoy en ${esc(BR[B])}: ${s.length} ventas por ${money(s.reduce((a,v)=>a+v.total,0))}.`}
+ else h='Puedo responder sobre stock de un medicamento, vencimientos, reposición, ventas del día y controlados.';
+ o.innerHTML='<small>'+esc(t)+'</small><br>'+h}
+
+/* ---------- arranque ---------- */
+function render(){$('#t').textContent=titles[V];$('#tag').textContent=V==='pos'?'Frontend':'Backend';$('#v').innerHTML=views[V]();$$('aside button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===V))}
+$('#br').innerHTML=BR.map((b,i)=>`<option value="${i}">${b}</option>`).join('');
+$$('aside button[data-v]').forEach(b=>b.onclick=()=>{V=b.dataset.v;render()});
+render();
+</script></body></html>
